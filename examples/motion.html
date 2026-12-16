@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrum · Moving type</title>
+<link rel="stylesheet" href="../src/button.css">
+<style>
+  body { margin: 0; background: #101d37; }
+  main { position: relative; }
+  #type { display: block; width: 100%; height: 100dvh; }
+  .vitrum { min-width: 170px; }
+</style>
+<main class="vitrum-night">
+  <canvas id="type" aria-hidden="true"></canvas>
+  <button type="button" class="vitrum">
+    <canvas aria-hidden="true"></canvas><span>Play</span>
+  </button>
+</main>
+<script type="module">
+  import { installGlass } from '../src/button.js'
+
+  const source = document.querySelector('#type')
+  const button = document.querySelector('button')
+  const ctx = source.getContext('2d', { alpha: false })
+  const lens = installGlass(button, { source })
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  let playing = !motion.matches
+  let phase = 0, previous = 0, task
+
+  function paint() {
+    const { width, height } = source
+    const size = Math.min(width / 9, 150)
+    const step = size * 1.35
+    ctx.fillStyle = '#101d37'
+    ctx.fillRect(0, 0, width, height)
+    ctx.font = 'italic ' + size + 'px Georgia, serif'
+    ctx.fillStyle = '#a8ccff'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    for (let y = (height / 2) % step - phase * step; y < height + step; y += step) {
+      ctx.fillText('Light in motion', width / 2, y)
+    }
+  }
+
+  new ResizeObserver(() => {
+    source.width = source.clientWidth * 2
+    source.height = source.clientHeight * 2
+    paint()
+    lens.render() // Rebuild the map when the source dimensions change.
+  }).observe(source)
+
+  function tick(now) {
+    if (previous) phase = (phase + Math.min(now - previous, 60) / 2500) % 1
+    previous = now
+    paint()
+    lens.refresh() // Same geometry, new pixels.
+    task = requestAnimationFrame(tick)
+  }
+
+  function setPlaying(value) {
+    cancelAnimationFrame(task)
+    playing = value
+    previous = 0
+    button.querySelector('span').textContent = playing ? 'Pause' : 'Play'
+    if (playing) task = requestAnimationFrame(tick)
+  }
+  button.onclick = () => setPlaying(!playing)
+  motion.onchange = () => setPlaying(!motion.matches)
+  setPlaying(playing)
+</script>
+</html>
