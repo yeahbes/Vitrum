@@ -1,0 +1,45 @@
+.vitrum{
+  box-sizing:border-box;cursor:pointer;touch-action:manipulation;border:0;font:inherit;font-family:"PingFang SC","Microsoft Yahei",sans-serif;
+  position:absolute;left:50%;top:50%;translate:-50% -50%;isolation:isolate;
+  appearance:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;user-select:none;
+  color:#b42117;font-weight:680;letter-spacing:.105em;font-size:1.125rem;
+  border-radius:999px;overflow:hidden;padding:18px 35px;display:inline-flex;align-items:center;justify-content:center;gap:11px;
+  background:#ffffff2b;
+  text-shadow:0 1px 1px #fff,0 0 6px #fffd;
+  box-shadow:0 1px 2px #25395f1a,0 5px 12px #2d456438,0 13px 25px -10px #24467447;
+  transition:transform .27s cubic-bezier(.24,1.5,.45,1),box-shadow .25s;
+}
+.vitrum canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.vitrum svg{filter:drop-shadow(0 1px 1px #fffc)}
+.vitrum::before,.vitrum::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+}
+.vitrum::before{
+  background:radial-gradient(ellipse 42% 18% at var(--glint,24%) 3%,white,transparent 81%),
+             radial-gradient(ellipse 32% 18% at calc(100% - var(--glint,24%)) 96%,#fff,transparent);
+  opacity:.68;transition:opacity .22s;
+}
+.vitrum::after{box-shadow:inset 0 .8px 0 #fffd,inset 0 -.7px 0 #ffffff9c,inset 0 0 8px #ffffff47;background:linear-gradient(150deg,#ffffff38,#ffffff06 53%,#fff7ec1f)}
+.vitrum:focus-visible{outline:2px solid #385977;outline-offset:5px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .vitrum:hover{transform:translateY(-2px) scale(1.025)}
+  .vitrum:hover::before{opacity:1}
+}
+.vitrum:active{box-shadow:0 1px 2px #52312433,0 3px 7px -2px #63351b38;transition-duration:.1s}
+.vitrum:active::before{opacity:.95}
+@media(prefers-reduced-motion:no-preference){
+  .vitrum:active{transform:translateY(1px) scale(.98,.94)}
+}
+@media(prefers-reduced-transparency:reduce){.vitrum{background:#fffcf6;backdrop-filter:none;-webkit-backdrop-filter:none}.vitrum::before,.vitrum canvas{display:none}}
+
+@media(max-width:620px){  .vitrum{font-size:1rem;padding:16px clamp(14px,5.6vw,26px);gap:7px;letter-spacing:.06em}
+}
+@media(max-height:540px){.vitrum{font-size:1rem;padding:10px 16px}}
+@media(max-width:345px){.vitrum{font-size:.9rem;letter-spacing:0;gap:5px}}
+@media(prefers-reduced-motion:reduce){.vitrum{transition:none}}
+.vitrum-night .vitrum{color:#ffe7a7;text-shadow:0 1px 3px #061f49,0 0 5px #18223e;background:#19305644}
+.vitrum-night .vitrum svg{filter:drop-shadow(0 1px 1px #0e2644)}
+.vitrum-night .vitrum::before{opacity:.25}
+.vitrum-night .vitrum::after{background:linear-gradient(150deg,#24335b44,#102b4b66 53%,#34305b44);box-shadow:inset 0 1px #fff9,inset 0 -1px #d5eaff80,inset 0 0 9px #83aeff69}
+.vitrum-night .vitrum:focus-visible{outline-color:#ffd87b}
+@media(prefers-reduced-transparency:reduce){.vitrum-night .vitrum{background:#15274c}}
