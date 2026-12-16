@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrum · Minimal example</title>
+<link rel="stylesheet" href="src/button.css">
+<style>
+  body { margin:0 }
+  main { position:relative }
+  #background { display:block; width:100%; height:100dvh }
+</style>
+<main>
+  <canvas id="background"></canvas>
+  <button class="vitrum" type="button" aria-pressed="false">
+    <canvas aria-hidden="true"></canvas>Vitrum
+  </button>
+</main>
+<script type="module">
+  import {installGlass} from './src/button.js'
+  const source = document.querySelector('#background')
+  const button = document.querySelector('.vitrum')
+  const lens = installGlass(button, {source})
+  const ctx = source.getContext('2d')
+  function draw() {
+    source.width = source.clientWidth * 2
+    source.height = source.clientHeight * 2
+    ctx.fillStyle = '#e7efff'
+    ctx.fillRect(0, 0, source.width, source.height)
+    ctx.fillStyle = button.ariaPressed === 'true' ? '#ec8c78' : '#78a3de'
+    for (let i = 0; i < source.width; i += 32)
+      ctx.fillRect(i, 0, 6, source.height)
+    lens.render()
+  }
+  button.onclick = () => {
+    button.ariaPressed = String(button.ariaPressed !== 'true')
+    draw()
+  }
+  new ResizeObserver(draw).observe(source)
+</script>
+</html>

@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+<defs><linearGradient id="r" x2=".8" y2="1"><stop stop-color="#ff785e"/><stop offset=".6" stop-color="#dd321c"/><stop offset="1" stop-color="#a31909"/></linearGradient></defs>
+<g fill="none" stroke="url(#r)" stroke-width="3.2" transform="rotate(34 22 22)"><ellipse cx="15" cy="22" rx="10" ry="17"/><ellipse cx="22" cy="22" rx="10" ry="17"/><ellipse cx="29" cy="22" rx="10" ry="17"/></g></svg>

@@ -1,0 +1,13 @@
+{
+  "name": "vitrum-playground",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "A refractive glass button for Canvas 2D backgrounds",
+  "scripts": {
+    "test": "node tests/playground.cjs && node tests/parity.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

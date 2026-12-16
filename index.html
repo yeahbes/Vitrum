@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrum · Liquid Glass Lab</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="playground/lab.css">
+<link rel="stylesheet" href="playground/scene.css">
+<link rel="stylesheet" href="src/button.css">
+<header><div class="bar">
+<a class="brand" href="./"><img src="mark.svg" width="40" alt="">Vitrum</a>
+<nav><button aria-current="page" id="home">Playground</button><button id="notes">Design notes</button></nav>
+<button class="dark" id="code" data-icon="code">Get code</button>
+</div></header>
+<main>
+<section class="preview" aria-label="Live preview">
+<div class="paper" data-scene="type">
+<canvas class="scene" role="img" aria-label="Scrolling type"></canvas>
+<button class="vitrum" id="read"><canvas aria-hidden="true"></canvas><span></span></button>
+<button id="reverse" title="Reverse direction" aria-label="Reverse direction">↑ Scroll up</button>
+<button class="float" id="light" aria-label="Dark background" aria-pressed="false" data-icon="moon"></button>
+<button class="float" id="expand" aria-label="Expand preview" data-icon="expand"></button>
+</div>
+<div class="scenes" aria-label="Background">
+<button data-id="type" aria-pressed="true"><canvas></canvas>Type</button>
+<button data-id="silk"><canvas></canvas>Silk</button>
+<button data-id="grid"><canvas></canvas>Grid</button>
+</div>
+</section>
+<section class="panel">
+<div class="eyebrow"><i></i>Liquid glass lab</div>
+<h1>Glass Button</h1>
+<div class="preset"><span data-icon="layers">Preset</span><select aria-label="Preset"><option>Classic</option><option>Clear Ice</option><option>Prism</option><option disabled>Custom</option></select></div>
+<div id="params"></div>
+<div class="actions"><button data-icon="reset" id="reset">Reset</button><button id="copy" data-icon="copy">Copy config</button></div>
+</section>
+</main>
+<dialog><div class="dialog-head"><h2></h2><button id="close" aria-label="Close" data-icon="close"></button></div>
+<article id="content"></article></dialog>
+<script type="module" src="playground/lab.js"></script>
+</html>
