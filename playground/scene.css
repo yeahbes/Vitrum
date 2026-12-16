@@ -1,0 +1,10 @@
+.paper{position:relative;overflow:hidden;isolation:isolate;border-radius:21px;background:#dce8fd;user-select:none;-webkit-user-select:none}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+[data-scene=type] .scene{touch-action:pinch-zoom;cursor:grab}
+[data-scene=type] .scene:active{cursor:grabbing}
+#read span{display:flex;gap:10px;align-items:center;justify-content:center;min-width:5.6em;letter-spacing:.02em}
+#read svg{width:18px;height:18px}
+#reverse{position:absolute;bottom:18px;left:50%;translate:-50% 0;background:#ffffffa8;border:1px solid #fff9;border-radius:25px;padding:9px 15px;font-size:13px;backdrop-filter:blur(12px)}
+.vitrum-night :is(#reverse,.float){background:#202a45bd;border-color:#ffffff40;color:white}
+[data-scene=type] #read span{position:relative;text-shadow:0 0 2px white,0 0 4px white,0 0 7px white}
+[data-scene=type].vitrum-night #read span{text-shadow:0 0 2px #07162e,0 0 4px #07162e,0 0 7px #07162e}
