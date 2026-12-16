@@ -1,6 +1,6 @@
 # Vitrum
 
-[简体中文](README.zh-CN.md) · [MIT](LICENSE) · [Static example](example.html) · [Animation example](examples/motion.html)
+[**Live playground**](https://vitrum.yeahbes.chatgpt.site/) · [简体中文](README.zh-CN.md) · [MIT](LICENSE) · [Static example](example.html) · [Animation example](examples/motion.html)
 
 Vitrum is a native HTML button that bends a Canvas 2D background like a small glass lens. Scroll a line of type beneath it and watch the letters stretch, split into color at the rim, then straighten as they leave. The button label stays sharp.
 

@@ -1,6 +1,6 @@
 # Vitrum
 
-[English](README.md) · [MIT 许可证](LICENSE) · [光学设计笔记](docs/optics.zh-CN.md)
+[**在线体验**](https://vitrum.yeahbes.chatgpt.site/) · [English](README.md) · [MIT 许可证](LICENSE) · [光学设计笔记](docs/optics.zh-CN.md)
 
 Vitrum 是一个基于 Canvas 2D 的原生 HTML 玻璃按钮。拖动背景文字穿过按钮时，笔画会在边缘弯曲、分色，离开时恢复原形。按钮自身的文字与图标始终清晰。
 
